@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOO농가 수익성 향상 종합 실행 계획서</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @page { margin: 0.5in; }
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .chart-container { height: 400px; }
+        .mini-chart { height: 300px; }
+        .print-break { page-break-before: always; }
+        .no-break { break-inside: avoid; }
+        .table-container { overflow-x: auto; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <div class="max-w-7xl mx-auto p-6">
+        <!-- Header -->
+        <div class="bg-green-600 text-white p-8 rounded-lg mb-8 text-center">
+            <h1 class="text-4xl font-bold mb-4">
+                <i class="fas fa-leaf mr-3"></i>
+                OOO농가 수익성 향상 종합 실행 계획서
+            </h1>
+            <p class="text-xl">시기별·생육단계별 일상 관리 최적화를 통한 수익 극대화 전략</p>
+            <div class="mt-4 text-lg">
+                <span class="bg-green-700 px-4 py-2 rounded-full mr-4">
+                    <i class="fas fa-chart-line mr-2"></i>ROI 248.6% → 356.8%
+                </span>
+                <span class="bg-green-700 px-4 py-2 rounded-full">
+                    <i class="fas fa-coins mr-2"></i>순이익 +48.9% 증가
+                </span>
+            </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="bg-white rounded-lg p-6 mb-8 shadow-lg no-break">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3">
+                <i class="fas fa-bullseye text-blue-600 mr-3"></i>Executive Summary
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-blue-800 mb-4">핵심 목표</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><i class="fas fa-arrow-down text-red-600 mr-2"></i><strong>비용 최적화:</strong> 에너지·양액·노동비 15% 절감</li>
+                        <li><i class="fas fa-arrow-up text-green-600 mr-2"></i><strong>생산성 향상:</strong> CO2 투입으로 생산량 23% 증대</li>
+                        <li><i class="fas fa-star text-yellow-600 mr-2"></i><strong>품질 향상:</strong> 시기별 품질 관리로 단가 상승</li>
+                        <li><i class="fas fa-trophy text-purple-600 mr-2"></i><strong>수익 극대화:</strong> ROI 248.6% → 356.8% 달성</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">현재 성과 (2024.07-2025.03)</h3>
+                    <div class="space-y-3 text-gray-700">
+                        <div class="flex justify-between">
+                            <span>총 수확량:</span>
+                            <strong>59,755 kg (9개월)</strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>총 매출:</span>
+                            <strong>₩358,531,800</strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>순이익:</span>
+                            <strong>₩255,684,280</strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>ROI:</span>
+                            <strong class="text-green-600">248.6%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
+                <h4 class="font-semibold text-yellow-800 mb-2">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>최우선 개선 영역
+                </h4>
+                <p class="text-yellow-700">
+                    <strong>CO2 관리 부족:</strong> 평균 658 ppm (권장 800-1,200 ppm) - 즉시 개선 필요
+                </p>
+            </div>
+        </div>
+
+        <!-- 현재 vs 개선 후 성과 비교 차트 -->
+        <div class="bg-white rounded-lg p-6 mb-8 shadow-lg no-break">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3">
+                <i class="fas fa-chart-bar text-green-600 mr-3"></i>개선 후 예상 성과
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">재무 성과 개선</h3>
+                    <div class="chart-container">
+                        <canvas id="financialChart"></canvas>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">비용 구조 개선</h3>
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-100 to-blue-100 p-6 rounded-lg">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">개선 효과 요약</h3>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-600">+23.3%</div>
+                        <div class="text-sm text-gray-600">생산량 증가</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-600">+32.3%</div>
+                        <div class="text-sm text-gray-600">매출 증가</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-red-600">-15.0%</div>
+                        <div class="text-sm text-gray-600">비용 절감</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-600">+48.9%</div>
+                        <div class="text-sm text-gray-600">순이익 증가</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 시기별 관리 전략 -->
+        <div class="bg-white rounded-lg p-6 mb-8 shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3">
+                <i class="fas fa-calendar-alt text-orange-600 mr-3"></i>시기별 수익 최적화 실행 계획
+            </h2>
+
+            <!-- 여름철 관리 -->
+            <div class="mb-8 no-break">
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded mb-4">
+                    <h3 class="text-2xl font-bold text-red-800 mb-3">
+                        <i class="fas fa-sun text-yellow-500 mr-2"></i>여름철 관리 전략 (7-8월)
+                    </h3>
+                    <p class="text-red-700 font-semibold">🎯 목표: 고온 극복 + 비용 절감</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-blue-800 mb-3">
+                            <i class="fas fa-thermometer-half mr-2"></i>온습도 관리 - 일중 최고온도 억제
+                        </h4>
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>오전 (06:00-09:00):</strong> 외기온 25°C 이전 환기 시작, 조기 출근</li>
+                            <li><strong>낮 (09:00-15:00):</strong> 차광막 50-60%, 냉방 25°C 작동, 미스트 15분/시간</li>
+                            <li><strong>저녁-야간:</strong> 야간 최소 환기 10%, 온도 20-22°C 유지</li>
+                        </ul>
+                        <div class="mt-3 p-3 bg-green-100 rounded">
+                            <strong class="text-green-800">절감 효과:</strong> 월 ₩204,000 (30%↓)
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-800 mb-3">
+                            <i class="fas fa-leaf mr-2"></i>CO2 관리 - 집중 공급
+                        </h4>
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li><strong>새벽-오전:</strong> 800-1,000 ppm 집중 공급</li>
+                            <li><strong>낮 시간:</strong> 환기 증가 시 자동 차단</li>
+                            <li><strong>흐린 날:</strong> 공급량 30% 증량</li>
+                        </ul>
+                        <div class="mt-3 p-3 bg-green-100 rounded">
+                            <strong class="text-green-800">수익 효과:</strong> 월 +₩312,000 (ROI 260%)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-yellow-100 to-orange-100 p-4 rounded-lg">
+                    <h4 class="font-bold text-orange-800 mb-2">💡 여름철 핵심 수익 포인트</h4>
+                    <div class="grid grid-cols-3 gap-4 text-center text-sm">
+                        <div>
+                            <div class="font-bold text-green-600">₩724,000</div>
+                            <div class="text-gray-600">월 비용 절감</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-blue-600">₩720,000</div>
+                            <div class="text-gray-600">월 매출 증대</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-purple-600">₩1,444,000</div>
+                            <div class="text-gray-600">월 순이익 증가</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 가을철 관리 -->
+            <div class="mb-8 no-break">
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded mb-4">
+                    <h3 class="text-2xl font-bold text-yellow-800 mb-3">
+                        <i class="fas fa-leaf text-orange-500 mr-2"></i>가을철 관리 전략 (9-11월)
+                    </h3>
+                    <p class="text-yellow-700 font-semibold">🎯 목표: 최대 생산 + 최고 수익 (황금 시기!)</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+                    <div class="bg-green-100 p-4 rounded-lg text-center">
+                        <div class="text-2xl font-bold text-green-600">₩320,000</div>
+                        <div class="text-sm text-gray-600">월 에너지 비용 (연중 최저)</div>
+                    </div>
+                    <div class="bg-blue-100 p-4 rounded-lg text-center">
+                        <div class="text-2xl font-bold text-blue-600">711%</div>
+                        <div class="text-sm text-gray-600">CO2 ROI (최고 수익률)</div>
+                    </div>
+                    <div class="bg-purple-100 p-4 rounded-lg text-center">
+                        <div class="text-2xl font-bold text-purple-600">₩43,960,000</div>
+                        <div class="text-sm text-gray-600">월 순이익 (이익률 94%)</div>
+                    </div>
+                </div>
+
+                <div class="bg-green-100 p-4 rounded-lg">
+                    <h4 class="font-bold text-green-800 mb-2">⭐⭐⭐ 연중 최고 수익성 시기 전략</h4>
+                    <ul class="text-sm space-y-1 text-gray-700">
+                        <li>• 최대 생산에 집중: 모든 리소스 투입</li>
+                        <li>• CO2 최대 투입: 900-1,100 ppm (여름 대비 150%)</li>
+                        <li>• 품질 관리 강화: 당도 Brix 6.5-7.0 (최고 수준)</li>
+                        <li>• 자연 환경 최대 활용: 냉난방 최소화</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 겨울철 관리 -->
+            <div class="mb-8 no-break">
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded mb-4">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">
+                        <i class="fas fa-snowflake text-blue-400 mr-2"></i>겨울철 관리 전략 (12-2월)
+                    </h3>
+                    <p class="text-blue-700 font-semibold">🎯 목표: 난방비 절감 + 고가 판매</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+                    <div class="bg-red-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-red-800 mb-3">
+                            <i class="fas fa-fire mr-2"></i>난방비 절감 전략 (30%↓)
+                        </h4>
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li>• 온도 하향: 주간 20-22°C, 야간 16-17°C</li>
+                            <li>• 3중 커튼 설치: 열손실 40% 감소</li>
+                            <li>• 변온 관리: 야간 최저 15.5°C 허용</li>
+                            <li>• 일사 활용: 맑은 날 축열 최대화</li>
+                        </ul>
+                        <div class="mt-2 p-2 bg-green-100 rounded text-center">
+                            <strong class="text-green-800">₩474,000/월 절감</strong>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-purple-800 mb-3">
+                            <i class="fas fa-coins mr-2"></i>고가 판매 전략
+                        </h4>
+                        <ul class="text-sm space-y-2 text-gray-700">
+                            <li>• 착색 기준: 90-95% 완전 착색</li>
+                            <li>• 설 명절 대비: 1월 최고가 시기</li>
+                            <li>• 단가: ₩7,500-8,500 (고가!)</li>
+                            <li>• 당도: Brix 7.0-7.5 (연중 최고)</li>
+                        </ul>
+                        <div class="mt-2 p-2 bg-purple-100 rounded text-center">
+                            <strong class="text-purple-800">이익률 93%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-red-100 p-4 rounded-lg">
+                    <h4 class="font-bold text-red-800 mb-2">⚠️ 겨울철 CO2 투입 필수!</h4>
+                    <p class="text-sm text-gray-700">
+                        CO2 없으면 생산량 -25% | CO2 투입 시 +20% 증산 | ROI 840% (₩200,000 투입 → ₩1,680,000 증산)
+                    </p>
+                </div>
+            </div>
+
+            <!-- 봄철 관리 -->
+            <div class="mb-8 no-break">
+                <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded mb-4">
+                    <h3 class="text-2xl font-bold text-green-800 mb-3">
+                        <i class="fas fa-seedling text-green-500 mr-2"></i>봄철 관리 전략 (3-5월)
+                    </h3>
+                    <p class="text-green-700 font-semibold">🎯 목표: 단경기 고가 활용 (환경 전환기)</p>
+                </div>
+
+                <div class="grid grid-cols-4 gap-4 text-center">
+                    <div class="bg-yellow-100 p-3 rounded">
+                        <div class="text-lg font-bold text-yellow-600">₩7,400</div>
+                        <div class="text-xs text-gray-600">kg당 단가 (고가)</div>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded">
+                        <div class="text-lg font-bold text-green-600">653%</div>
+                        <div class="text-xs text-gray-600">CO2 ROI</div>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded">
+                        <div class="text-lg font-bold text-blue-600">92.6%</div>
+                        <div class="text-xs text-gray-600">이익률</div>
+                    </div>
+                    <div class="bg-purple-100 p-3 rounded">
+                        <div class="text-lg font-bold text-purple-600">₩39.7M</div>
+                        <div class="text-xs text-gray-600">월 순이익</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 생육단계별 관리 -->
+        <div class="bg-white rounded-lg p-6 mb-8 shadow-lg no-break">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3">
+                <i class="fas fa-chart-line text-purple-600 mr-3"></i>생육단계별 핵심 관리
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">단계별 투자 우선순위</h3>
+                    <div class="chart-container">
+                        <canvas id="growthStageChart"></canvas>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">단계별 환경 요구사항</h3>
+                    <div class="space-y-4">
+                        <div class="bg-yellow-50 p-3 rounded border-l-4 border-yellow-400">
+                            <h4 class="font-semibold text-yellow-800">육묘기 (0-2주) - 기초 확립</h4>
+                            <div class="text-sm text-gray-600 mt-1">온도: 24-26°C/18-20°C | 습도: 75-85% | CO2: 400-600 ppm</div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded border-l-4 border-blue-400">
+                            <h4 class="font-semibold text-blue-800">영양생장기 (3-6주) - 뿌리/줄기 확립</h4>
+                            <div class="text-sm text-gray-600 mt-1">온도: 23-25°C/17-19°C | 습도: 65-75% | CO2: 700-900 ppm</div>
+                        </div>
+                        <div class="bg-red-50 p-3 rounded border-l-4 border-red-400">
+                            <h4 class="font-semibold text-red-800">⭐⭐⭐ 개화착과기 (7-10주) - 가장 중요!</h4>
+                            <div class="text-sm text-gray-600 mt-1">온도: 22-24°C/16-18°C | 습도: 60-70% (낮게!) | CO2: 900-1,100 ppm</div>
+                            <div class="text-xs text-red-600 mt-1 font-semibold">수량의 80% 결정 | 1개월 투자 → 4개월 수확 보장</div>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded border-l-4 border-green-400">
+                            <h4 class="font-semibold text-green-800">수확기 (11주~) - 수익 실현</h4>
+                            <div class="text-sm text-gray-600 mt-1">온도: 20-23°C/16-18°C | 습도: 65-75% | CO2: 800-1,000 ppm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-red-100 p-4 rounded-lg">
+                <h4 class="font-bold text-red-800 mb-2 text-center">
+                    <i class="fas fa-star mr-2"></i>개화착과기 집중 관리 체크리스트
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <ul class="space-y-1 text-gray-700">
+                        <li><input type="checkbox" class="mr-2">적화/적과 (숙련공 필수)</li>
+                        <li><input type="checkbox" class="mr-2">화방당 4-5과 조절</li>
+                        <li><input type="checkbox" class="mr-2">수정 보조 (호르몬 처리)</li>
+                        <li><input type="checkbox" class="mr-2">기형과 조기 제거</li>
+                    </ul>
+                    <ul class="space-y-1 text-gray-700">
+                        <li><input type="checkbox" class="mr-2">Ca 집중 관리 (pH 5.8-6.0)</li>
+                        <li><input type="checkbox" class="mr-2">습도 60-70% 낮게 유지</li>
+                        <li><input type="checkbox" class="mr-2">CO2 최대 투입 (900-1,100 ppm)</li>
+                        <li><input type="checkbox" class="mr-2">착과율 95% 목표</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 월별 재무 시뮬레이션 -->
+        <div class="bg-white rounded-lg p-6 mb-8 shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3">
+                <i class="fas fa-calculator text-green-600 mr-3"></i>연간 재무 시뮬레이션
+            </h2>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-4">월별 예상 성과 (개선 후)</h3>
+                <div class="chart-container">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="w-full text-sm border-collapse border border-gray-300">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="border border-gray-300 p-2">월</th>
+                            <th class="border border-gray-300 p-2">생산량(kg)</th>
+                            <th class="border border-gray-300 p-2">단가(₩)</th>
+                            <th class="border border-gray-300 p-2">매출(₩)</th>
+                            <th class="border border-gray-300 p-2">비용(₩)</th>
+                            <th class="border border-gray-300 p-2">순이익(₩)</th>
+                            <th class="border border-gray-300 p-2">이익률</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-center">
+                        <tr><td class="border p-2">7월</td><td class="border p-2">6,100</td><td class="border p-2">6,700</td><td class="border p-2">40,870,000</td><td class="border p-2">9,260,000</td><td class="border p-2">31,610,000</td><td class="border p-2">77.3%</td></tr>
+                        <tr><td class="border p-2">8월</td><td class="border p-2">6,300</td><td class="border p-2">6,800</td><td class="border p-2">42,840,000</td><td class="border p-2">9,360,000</td><td class="border p-2">33,480,000</td><td class="border p-2">78.1%</td></tr>
+                        <tr><td class="border p-2">9월</td><td class="border p-2">7,200</td><td class="border p-2">6,400</td><td class="border p-2">46,080,000</td><td class="border p-2">9,040,000</td><td class="border p-2">37,040,000</td><td class="border p-2">80.4%</td></tr>
+                        <tr><td class="border p-2">10월</td><td class="border p-2">7,800</td><td class="border p-2">6,600</td><td class="border p-2">51,480,000</td><td class="border p-2">9,120,000</td><td class="border p-2">42,360,000</td><td class="border p-2">82.3%</td></tr>
+                        <tr><td class="border p-2">11월</td><td class="border p-2">8,400</td><td class="border p-2">6,700</td><td class="border p-2">56,280,000</td><td class="border p-2">9,280,000</td><td class="border p-2">47,000,000</td><td class="border p-2">81.7%</td></tr>
+                        <tr><td class="border p-2 bg-yellow-100">12월</td><td class="border p-2">9,200</td><td class="border p-2 font-bold">7,800</td><td class="border p-2">71,760,000</td><td class="border p-2">11,906,000</td><td class="border p-2 font-bold">59,854,000</td><td class="border p-2">83.4%</td></tr>
+                        <tr><td class="border p-2 bg-yellow-100">1월</td><td class="border p-2 font-bold">10,200</td><td class="border p-2 font-bold">8,500</td><td class="border p-2 font-bold">86,700,000</td><td class="border p-2">12,406,000</td><td class="border p-2 font-bold">74,294,000</td><td class="border p-2 font-bold">85.7%</td></tr>
+                        <tr><td class="border p-2">2월</td><td class="border p-2">7,100</td><td class="border p-2">8,200</td><td class="border p-2">58,220,000</td><td class="border p-2">11,206,000</td><td class="border p-2">47,014,000</td><td class="border p-2">80.8%</td></tr>
+                        <tr><td class="border p-2">3월</td><td class="border p-2">4,900</td><td class="border p-2">7,500</td><td class="border p-2">36,750,000</td><td class="border p-2">10,982,000</td><td class="border p-2">25,768,000</td><td class="border p-2">70.1%</td></tr>
+                        <tr><td class="border p-2">4월</td><td class="border p-2">6,200</td><td class="border p-2">7,400</td><td class="border p-2">45,880,000</td><td class="border p-2">10,560,000</td><td class="border p-2">35,320,000</td><td class="border p-2">77.0%</td></tr>
+                        <tr><td class="border p-2">5월</td><td class="border p-2">6,400</td><td class="border p-2">7,600</td><td class="border p-2">48,640,000</td><td class="border p-2">10,660,000</td><td class="border p-2">37,980,000</td><td class="border p-2">78.1%</td></tr>
+                        <tr><td class="border p-2">6월</td><td class="border p-2">6,500</td><td class="border p-2">7,200</td><td class="border p-2">46,800,000</td><td class="border p-2">10,780,000</td><td class="border p-2">36,020,000</td><td class="border p-2">77.0%</td></tr>
+                        <tr class="bg-green-100 font-bold"><td class="border p-2">연간</td><td class="border p-2">86,300</td><td class="border p-2">7,273</td><td class="border p-2">632,300,000</td><td class="border p-2">124,560,000</td><td class="border p-2">507,740,000</td><td class="border p-2">80.3%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 핵심 성공 요인 -->
+        <div class="bg-white rounded-lg p-6 mb-8 shadow-lg no-break">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3">
+                <i class="fas fa-key text-yellow-600 mr-3"></i>핵심 성공 요인 (Critical Success Factors)
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded">
+                    <h3 class="text-lg font-bold text-red-800 mb-3">
+                        ⭐⭐⭐ 1. CO2 투입 (최우선!)
+                    </h3>
+                    <ul class="text-sm space-y-2 text-gray-700">
+                        <li><strong>현재:</strong> 658 ppm (기준 미달)</li>
+                        <li><strong>목표:</strong> 800-1,200 ppm</li>
+                        <li><strong>투자:</strong> ₩8,000,000</li>
+                        <li><strong>효과:</strong> 생산량 +15-20%</li>
+                        <li><strong>회수:</strong> 3개월</li>
+                    </ul>
+                    <div class="mt-3 p-2 bg-red-100 rounded text-center">
+                        <strong class="text-red-800">연간 +₩43,000,000</strong>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
+                    <h3 class="text-lg font-bold text-blue-800 mb-3">
+                        ⭐⭐⭐ 2. 시기별 차등 전략
+                    </h3>
+                    <ul class="text-sm space-y-2 text-gray-700">
+                        <li><strong>여름:</strong> 비용 절감 + 고온 극복</li>
+                        <li><strong>가을:</strong> 최대 생산 집중</li>
+                        <li><strong>겨울:</strong> 난방비 절감 + 고가</li>
+                        <li><strong>봄:</strong> 단경기 고가 활용</li>
+                    </ul>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded">
+                    <h3 class="text-lg font-bold text-green-800 mb-3">
+                        ⭐⭐ 3. 개화착과기 집중
+                    </h3>
+                    <ul class="text-sm space-y-2 text-gray-700">
+                        <li><strong>중요성:</strong> 수량의 80% 결정</li>
+                        <li><strong>CO2:</strong> 최대 투입 필수</li>
+                        <li><strong>Ca 관리:</strong> 배꼽썩음병 예방</li>
+                        <li><strong>습도:</strong> 60-70% 낮게 유지</li>
+                        <li><strong>작업:</strong> 숙련공 필수</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 일상 관리 체크리스트 -->
+        <div class="bg-white rounded-lg p-6 mb-8 shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3">
+                <i class="fas fa-tasks text-indigo-600 mr-3"></i>일상 관리 체크리스트
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-yellow-50 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800 mb-4">
+                        <i class="fas fa-sun mr-2"></i>아침 루틴 (06:00-09:00)
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><input type="checkbox" class="mr-2">온실 온도 확인 (목표 범위)</li>
+                        <li><input type="checkbox" class="mr-2">CO2 농도 확인 및 공급 시작</li>
+                        <li><input type="checkbox" class="mr-2">환기 시스템 점검</li>
+                        <li><input type="checkbox" class="mr-2">작물 상태 관찰 (병해·생리장애)</li>
+                        <li><input type="checkbox" class="mr-2">EC/pH 측정 (08:00)</li>
+                        <li><input type="checkbox" class="mr-2">수확 작업 (해당 시)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold text-blue-800 mb-4">
+                        <i class="fas fa-cloud-sun mr-2"></i>주간 관리 (09:00-17:00)
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><input type="checkbox" class="mr-2">온도 모니터링 (1시간마다)</li>
+                        <li><input type="checkbox" class="mr-2">환기 조절 (온도/습도 연동)</li>
+                        <li><input type="checkbox" class="mr-2">차광막 조절 (여름철)</li>
+                        <li><input type="checkbox" class="mr-2">관수 실행 및 점검</li>
+                        <li><input type="checkbox" class="mr-2">작업 실행 (적엽, 유인, 적과)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-indigo-50 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold text-indigo-800 mb-4">
+                        <i class="fas fa-moon mr-2"></i>저녁 루틴 (17:00-19:00)
+                    </h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><input type="checkbox" class="mr-2">EC/pH 재측정 (16:00)</li>
+                        <li><input type="checkbox" class="mr-2">보온 커튼 전개 (겨울철 17:00)</li>
+                        <li><input type="checkbox" class="mr-2">난방 시스템 가동 확인</li>
+                        <li><input type="checkbox" class="mr-2">내일 날씨 확인 및 준비</li>
+                        <li><input type="checkbox" class="mr-2">일일 데이터 기록</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-gray-100 p-4 rounded-lg">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">주간 및 월간 점검 사항</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div>
+                        <h4 class="font-semibold text-blue-700 mb-2">매주 월요일</h4>
+                        <ul class="space-y-1">
+                            <li>• 주간 환경 데이터 분석</li>
+                            <li>• 작업 계획 수립</li>
+                            <li>• 자재 재고 확인</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-green-700 mb-2">매주 수요일</h4>
+                        <ul class="space-y-1">
+                            <li>• 센서 정확도 점검</li>
+                            <li>• 배액 재활용 시스템 점검</li>
+                            <li>• 병해충 예찰</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-purple-700 mb-2">월간 점검</h4>
+                        <ul class="space-y-1">
+                            <li>• 월간 재무 결산</li>
+                            <li>• 설비 정기 점검</li>
+                            <li>• 성과 분석 및 개선사항</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 실행 로드맵 -->
+        <div class="bg-white rounded-lg p-6 mb-8 shadow-lg no-break">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-3">
+                <i class="fas fa-road text-purple-600 mr-3"></i>종합 실행 로드맵
+            </h2>
+
+            <div class="space-y-6">
+                <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                    <h3 class="text-xl font-bold text-red-800 mb-3">Phase 1: 즉시 실행 (1개월 이내)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold mb-2">Week 1-2: 시스템 준비</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• CO2 공급 시스템 설치/점검</li>
+                                <li>• 센서 정확도 확인</li>
+                                <li>• 보온 3중 커튼 설치</li>
+                                <li>• 배액 재활용 시스템 구축</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded">
+                            <div class="text-center">
+                                <div class="text-lg font-bold text-green-600">투자: ₩8,000,000</div>
+                                <div class="text-sm text-gray-600">예상 효과: 연간 +₩43,000,000</div>
+                                <div class="text-sm font-semibold text-green-700">ROI: 537.5%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">Phase 2: 단기 개선 (2-3개월)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold mb-2">환경 제어 고도화</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• 시간대별 최적 설정값 데이터 수집</li>
+                                <li>• 생육 단계별 맞춤 제어 프로그램</li>
+                                <li>• 예측 제어 알고리즘 도입</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-100 p-3 rounded text-center">
+                            <div class="text-lg font-bold text-blue-600">투자: ₩5,000,000</div>
+                            <div class="text-sm text-gray-600">회수 기간: 8개월</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                    <h3 class="text-xl font-bold text-green-800 mb-3">Phase 3: 중기 투자 (4-6개월)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold mb-2">에너지 효율 개선 & 배액 재활용</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• 북측 벽면 추가 단열재 시공</li>
+                                <li>• 이중 커튼 시스템</li>
+                                <li>• 배액 수집 및 살균 시스템</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded text-center">
+                            <div class="text-lg font-bold text-green-600">투자: ₩27,000,000</div>
+                            <div class="text-sm text-gray-600">절감: 연간 ₩16,447,154</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                    <h3 class="text-xl font-bold text-yellow-800 mb-3">Phase 4: 장기 전략 (12개월 이후)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <ul class="text-sm space-y-1">
+                                <li>• 재생에너지 도입 (태양광, 지열)</li>
+                                <li>• 스마트 센싱 확대 (NDVI, 병해 감지)</li>
+                                <li>• AI 기반 예측 제어 고도화</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-100 p-3 rounded text-center">
+                            <div class="text-lg font-bold text-yellow-600">목표: 업계 상위 5%</div>
+                            <div class="text-sm text-gray-600">ROI 500% 달성</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 결론 -->
+        <div class="bg-gradient-to-r from-green-600 to-blue-600 text-white p-8 rounded-lg mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-center">
+                <i class="fas fa-trophy mr-3"></i>결론
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">현재 강점</h3>
+                    <ul class="space-y-2">
+                        <li>✅ EC/pH 관리 95% 이상 (매우 우수)</li>
+                        <li>✅ 높은 수익성 ROI 248.6% (업계 상위 30%)</li>
+                        <li>✅ 안정적 생산 체계 구축</li>
+                        <li>✅ 우수한 관수 관리 시스템</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">3가지 핵심 개선으로</h3>
+                    <ul class="space-y-2">
+                        <li>⭐⭐⭐ CO2 시스템 도입 (+15-20% 생산)</li>
+                        <li>⭐⭐⭐ 시기별 차등 전략 (비용↓ 수익↑)</li>
+                        <li>⭐⭐ 개화착과기 집중 관리 (품질 향상)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white bg-opacity-20 p-6 rounded-lg mt-6 text-center">
+                <h3 class="text-2xl font-bold mb-4">업계 최고 수준 도달 가능!</h3>
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <div class="text-3xl font-bold">₩632.3M</div>
+                        <div class="text-sm">연매출 (+32%)</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold">₩507.7M</div>
+                        <div class="text-sm">순이익 (+49%)</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold">407.6%</div>
+                        <div class="text-sm">ROI (업계 상위 5%)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-6 p-4 bg-white bg-opacity-20 rounded-lg">
+                <h4 class="text-xl font-bold mb-2">핵심 메시지</h4>
+                <p class="text-lg italic">
+                    "현재도 우수하지만, 데이터 기반 정밀 관리로 업계 최고가 될 수 있습니다!"
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-gray-800 text-white p-6 rounded-lg text-center">
+            <h3 class="text-xl font-bold mb-4">
+                <i class="fas fa-seedling mr-2"></i>성공적인 스마트팜 운영을 응원합니다!
+            </h3>
+            <p class="text-gray-300">
+                본 실행 계획서에 대한 문의사항이나 추가 분석이 필요하신 경우 언제든지 연락 주시기 바랍니다.
+            </p>
+            <div class="mt-4 text-sm text-gray-400">
+                <p>분석 기간: 2024년 7월 - 2025년 3월 (9개월)</p>
+                <p>데이터 기반: OOO농가 실측 데이터 259,200개 측정값</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 재무 성과 개선 차트
+        const financialCtx = document.getElementById('financialChart').getContext('2d');
+        new Chart(financialCtx, {
+            type: 'bar',
+            data: {
+                labels: ['생산량 (kg)', '매출 (백만원)', '비용 (백만원)', '순이익 (백만원)', 'ROI (%)'],
+                datasets: [{
+                    label: '현재',
+                    data: [79673, 478, 137, 341, 248.6],
+                    backgroundColor: 'rgba(239, 68, 68, 0.8)',
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    borderWidth: 1
+                }, {
+                    label: '개선 후',
+                    data: [86300, 632, 125, 508, 407.6],
+                    backgroundColor: 'rgba(34, 197, 94, 0.8)',
+                    borderColor: 'rgba(34, 197, 94, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // 비용 구조 개선 차트
+        const costCtx = document.getElementById('costChart').getContext('2d');
+        new Chart(costCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['냉난방비', '양액비', '환기비'],
+                datasets: [{
+                    label: '현재 (백만원)',
+                    data: [60.3, 47.8, 29.0],
+                    backgroundColor: [
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(34, 197, 94, 0.8)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // 생육단계별 투자 우선순위 차트
+        const growthStageCtx = document.getElementById('growthStageChart').getContext('2d');
+        new Chart(growthStageCtx, {
+            type: 'radar',
+            data: {
+                labels: ['투자 중요도', '수량 영향도', '품질 영향도', '기술 난이도', 'ROI'],
+                datasets: [{
+                    label: '육묘기',
+                    data: [60, 30, 40, 50, 70],
+                    borderColor: 'rgba(255, 206, 84, 1)',
+                    backgroundColor: 'rgba(255, 206, 84, 0.2)',
+                    borderWidth: 2
+                }, {
+                    label: '영양생장기',
+                    data: [70, 50, 60, 60, 75],
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderWidth: 2
+                }, {
+                    label: '개화착과기',
+                    data: [100, 100, 95, 90, 95],
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderWidth: 3
+                }, {
+                    label: '수확기',
+                    data: [80, 85, 90, 70, 85],
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // 월별 성과 차트
+        const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+        new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+                labels: ['7월', '8월', '9월', '10월', '11월', '12월', '1월', '2월', '3월', '4월', '5월', '6월'],
+                datasets: [{
+                    label: '생산량 (kg)',
+                    data: [6100, 6300, 7200, 7800, 8400, 9200, 10200, 7100, 4900, 6200, 6400, 6500],
+                    borderColor: 'rgba(34, 197, 94, 1)',
+                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                    yAxisID: 'y',
+                    tension: 0.4
+                }, {
+                    label: '단가 (원)',
+                    data: [6700, 6800, 6400, 6600, 6700, 7800, 8500, 8200, 7500, 7400, 7600, 7200],
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    yAxisID: 'y1',
+                    tension: 0.4
+                }, {
+                    label: '이익률 (%)',
+                    data: [77.3, 78.1, 80.4, 82.3, 81.7, 83.4, 85.7, 80.8, 70.1, 77.0, 78.1, 77.0],
+                    borderColor: 'rgba(168, 85, 247, 1)',
+                    backgroundColor: 'rgba(168, 85, 247, 0.1)',
+                    yAxisID: 'y2',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    x: {
+                        display: true,
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: '생산량 (kg)'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: '단가 (원)'
+                        },
+                        grid: {
+                            drawOnChartArea: false,
+                        },
+                    },
+                    y2: {
+                        type: 'linear',
+                        display: false,
+                        min: 60,
+                        max: 90
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDvFAjvusr7zpjxk1KoyK2szPCWtgRkOLYcDQswjKKQmHoqPZyZZL%2Fzyknl7C6MDuDUYYI%2BaLfH7B4psxkjZq%2FDBlpSxcio4ao2OeweaT3FBoYuBbM7ruQkKI3jAD3r1ywpHgIikytYmJZasG96AjnIN%2FC5h1JxhwqJ0pJvI3j3LshJl0hvT%2BTedzb8SxtDrHcU0P4xYyplETw72SoV9IQAi7FliTwrX%2BNkl8cFhjF7YlhYQJypGV%2BOT5j1tpROHn%2BJvqFITyn6rJfj0vYDQ5bD%2Ffhu9TTG4UJrgEdPhpuDd9TfdVJ1LPFoh146bhtFnRlZi642kGrM3hfELQhfoqXyrEZos%2BtGaPqwCCb75KTCKNvvT6XSnbf3Lzs8aH2QaInrcF23VhH%2F7uRQFGaj%2BFDVxheglwPPn5CxdCW5HuabvYZnPfuCkk1tgor2heiE15A8Jz59Av%2FhXcOFODsUPVD7m5bPBjTsNnFtqDfD55qdKqNdIZ4euaDhXiXPAxz%2BL6JhyKZGm3RxaHiKwpF0jJtExpd0OHApl%2BR3w67h2ndT5y";
+        window.__genspark_locale = "ko-KR";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDvFAjvusr7zpjxk1KoyK2szPCWtgRkOLYcDQswjKKQmHoqPZyZZL/zyknl7C6MDuDUYYI+aLfH7B4psxkjZq/DBlpSxcio4ao2OeweaT3FBoYuBbM7ruQkKI3jAD3r1ywpHgIikytYmJZasG96AjnIN/C5h1JxhwqJ0pJvI3j3LshJl0hvT+Tedzb8SxtDrHcU0P4xYyplETw72SoV9IQAi7FliTwrX+Nkl8cFhjF7YlhYQJypGV+OT5j1tpROHn+JvqFITyn6rJfj0vYDQ5bD/fhu9TTG4UJrgEdPhpuDd9TfdVJ1LPFoh146bhtFnRlZi642kGrM3hfELQhfoqXyrEZos+tGaPqwCCb75KTCKNvvT6XSnbf3Lzs8aH2QaInrcF23VhH/7uRQFGaj+FDVxheglwPPn5CxdCW5HuabvYZnPfuCkk1tgor2heiE15A8Jz59Av/hXcOFODsUPVD7m5bPBjTsNnFtqDfD55qdKqNdIZ4euaDhXiXPAxz+L6JhyKZGm3RxaHiKwpF0jJtExpd0OHApl+R3w67h2ndT5y";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
